@@ -1,0 +1,201 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StopCountWatch </title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="app-shell">
+
+    <header class="topbar">
+        <h2>StopCountWatch</h2>
+        <span>DON'T WASTE THE TIME</span>
+    </header>
+
+    <main>
+        <section class="hero">
+            <p>YOUR TIME, UNDER CONTROL</p>
+            <h1>Make every <span>second</span> count.</h1>
+            <p>A focused space to measure moments and stay on track.</p>
+        </section>
+
+        <nav class="mode-switch">
+            <button class="mode-button active" data-mode="stopwatch">
+                Stopwatch
+            </button>
+            <button class="mode-button" data-mode="countdown">
+                Countdown
+            </button>
+        </nav>
+
+        <section class="timer-layout">
+
+            <article class="timer-card">
+
+                <div class="card-topline">
+                    <div>
+                        <p id="modeEyebrow">PRECISION TRACKING</p>
+                        <h2 id="timerHeading">Stopwatch</h2>
+                    </div>
+                    <span id="timerStatus">IDLE</span>
+                </div>
+
+                <div class="timer-face">
+                    <div class="timer-ring">
+
+                        <svg class="progress-ring" viewBox="0 0 300 300">
+                            <circle class="ring-track"
+                                cx="150" cy="150" r="137">
+                            </circle>
+
+                            <circle class="ring-progress"
+                                id="progressRing"
+                                cx="150" cy="150" r="137">
+                            </circle>
+                        </svg>
+
+                        <div class="time-content">
+                            <span id="timeLabel">ELAPSED TIME</span>
+
+                            <div class="time-display"
+                                id="timeDisplay">
+                                00:00<span class="milliseconds">.00</span>
+                            </div>
+
+                            <span id="timeSubtitle">
+                                Ready when you are
+                            </span>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="countdown-inputs hidden"
+                    id="countdownInputs">
+
+                    <label>
+                        Hours
+                        <input type="number" id="hoursInput"
+                            min="0" max="99" value="0">
+                    </label>
+
+                    <label>
+                        Minutes
+                        <input type="number" id="minutesInput"
+                            min="0" max="59" value="5">
+                    </label>
+
+                    <label>
+                        Seconds
+                        <input type="number" id="secondsInput"
+                            min="0" max="59" value="0">
+                    </label>
+
+                </div>
+
+                <div class="timer-actions">
+
+                    <button class="secondary-button"
+                        id="resetButton">
+                        Reset
+                    </button>
+
+                    <button class="primary-button"
+                        id="startButton">
+                        <span id="startIcon">▶</span>
+                        <span id="startText">Start</span>
+                    </button>
+
+                    <button class="secondary-button"
+                        id="lapButton">
+                        + Lap
+                    </button>
+
+                </div>
+
+                <p class="keyboard-hint">
+                    Start, pause and reset your timer.
+                </p>
+
+            </article>
+
+            <aside class="side-panel">
+
+                <article class="info-card">
+                    <h3>Session Overview</h3>
+
+                    <div class="stat-grid">
+
+                        <div class="stat-box">
+                            <span>Current Mode</span>
+                            <strong id="currentModeStat">
+                                Stopwatch
+                            </strong>
+                        </div>
+
+                        <div class="stat-box">
+                            <span>Recorded Laps</span>
+                            <strong id="lapCountStat">0</strong>
+                        </div>
+
+                        <div class="stat-box">
+                            <span>Best Lap</span>
+                            <strong id="bestLapStat">--:--</strong>
+                        </div>
+
+                        <div class="stat-box">
+                            <span>Session Status</span>
+                            <strong id="sessionStat">Ready</strong>
+                        </div>
+
+                    </div>
+                </article>
+
+                <article class="info-card">
+                    <h3>Quick Guide</h3>
+
+                    <ul>
+                        <li>01 Choose a timer mode.</li>
+                        <li>02 Set your time or start tracking.</li>
+                        <li>03 Save moments with Lap.</li>
+                    </ul>
+
+                </article>
+
+            </aside>
+
+        </section>
+
+        <section class="history-section">
+
+            <h2>Session History</h2>
+
+            <button id="clearHistoryButton">
+                Clear History
+            </button>
+
+            <div id="historyList">
+                <p>No sessions yet.</p>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2026 StopCountWatch</p>
+        <p>BUILT TO RESPECT YOUR TIME.</p>
+    </footer>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script type="module" src="js/app.js"></script>
+
+</body>
+</html>
